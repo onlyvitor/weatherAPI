@@ -1,11 +1,8 @@
-import { Express } from "express";
+import { App } from "./App";
 
-const app: Express = require("express")();
-const port: number = 3000;
-app.get("/", (_req,res)=>{
-    res.status(200).send("Hello Everyone");
-})
+const port : number = 3000;
+const app : App = new App();
 
-app.listen(port,()=>{
+app.app.listen(port,()=>{
     console.log(`server is listen in ${port}`);
 });
