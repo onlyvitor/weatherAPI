@@ -1,7 +1,16 @@
-import { Request, Response } from "express";
+import { OpenWeatherProvider } from "../../providers/openweather.provider";
+
 
 export class WeatherService {
-    public getWeather(_req: Request, res: Response): Response {
-        return res.json({ message: "garota isso é um teste..." });
+
+    private weatherProvider: OpenWeatherProvider;
+
+    constructor() {
+        this.weatherProvider = new OpenWeatherProvider();
+    }
+
+    public async getWeather(city: string){
+        const weather = await this.weatherProvider.getWeather.bind(this.weatherProvider)(city);
+        return weather;
     }
 }
