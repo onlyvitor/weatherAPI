@@ -1,13 +1,14 @@
 import { Router } from "express";
 import { WeatherService } from "../service/weather.service";
+import { ClientRedis } from "../../repository/infra/redis.client";
 
 export class WeatherController{
 
     private weatherService : WeatherService
     public router : Router;
 
-    constructor(){
-        this.weatherService = new WeatherService();
+    constructor(clientRedis: ClientRedis){
+        this.weatherService = new WeatherService(clientRedis);
         this.router = Router();
         this.initializeRoutes();
     }

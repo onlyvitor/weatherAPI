@@ -2,11 +2,19 @@ import { App } from "./App";
 import { ClientRedis } from "./repository/infra/redis.client";
 
 const port : number = 3000;
-const app : App = new App();
 
-const clientRedis = new ClientRedis();
-clientRedis.connect();
+async function startServer() {
+    const clientRedis = new ClientRedis();
+    await clientRedis.connect();
 
-app.app.listen(port,()=>{
-    console.log(`server is listen in ${port}`);
+    const app : App = new App(clientRedis);
+
+    app.app.listen(port,()=>{
+        console.log(`server is listen in ${port}`);
+    });
+}
+
+startServer().catch((error) => {
+    console.error("Failed to start server:", error);
+    process.exit(1);
 });
