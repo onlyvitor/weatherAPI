@@ -2,6 +2,7 @@ import { OpenWeatherProvider } from "../../providers/openweather.provider";
 import { CacheProvider } from "../../repository/infra/redis.cache";
 import { ClientRedis } from "../../repository/infra/redis.client";
 import { WeatherResponse } from "../dto/response/weather.response";
+import { CityNotFoundException } from "../../exceptions/CityNotFoundException";
 
 export class WeatherService {
 
@@ -17,7 +18,10 @@ export class WeatherService {
         const cached = await this.cacheProvider.get<WeatherResponse>(city);
         if(!cached){
             const openWeather = await this.weatherProvider.getWeather(city);
-            
+            if(openWeather.cod == 404){
+                throw new CityNotFoundException(city);
+            }
+
             const weather: WeatherResponse = {
                 city: openWeather.name,
                 temperature: openWeather.main.temp,

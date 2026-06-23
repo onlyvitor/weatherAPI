@@ -14,9 +14,13 @@ export class WeatherController{
     }
 
     private initializeRoutes(){
-        this.router.get("/weather/:city", async (req, res) => {
-            const weather = await this.weatherService.getWeather(req.params.city);
-            res.status(200).json(weather);
+        this.router.get("/weather/:city", async (req, res, next) => {
+            try {
+                const weather = await this.weatherService.getWeather(req.params.city);
+                res.status(200).json(weather);
+            } catch (error) {
+                next(error);
+            }
         });
     }
 }

@@ -1,6 +1,7 @@
 import express, { Express } from "express";
 import { WeatherController } from "./weather/controller/weather.controller";
 import { ClientRedis } from "./repository/infra/redis.client";
+import { errorHandler as ErrorHandler } from "./exceptions/handler/ErrorHandler";
 
 export class App {
     public app: Express;
@@ -19,5 +20,6 @@ export class App {
 
     public routes(){
         this.app.use("/api", this.weatherController.router);
+        this.app.use(ErrorHandler);
     }
 }
