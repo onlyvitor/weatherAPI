@@ -1,6 +1,7 @@
 import { OpenWeatherProvider } from "../../providers/openweather.provider";
 import { CacheProvider } from "../../repository/infra/redis.cache";
 import { ClientRedis } from "../../repository/infra/redis.client";
+import { WeatherResponse } from "../dto/response/weather.response";
 
 export class WeatherService {
 
@@ -13,9 +14,17 @@ export class WeatherService {
     }
 
     public async getWeather(city: string){
-        const cached = await this.cacheProvider.get<any>(city);
+        const cached = await this.cacheProvider.get<WeatherResponse>(city);
         if(!cached){
-            const weather = await this.weatherProvider.getWeather(city);
+            const openWeather = await this.weatherProvider.getWeather(city);
+            
+            const weather: WeatherResponse = {
+                city: openWeather.name,
+                temperature: openWeather.main.temp,
+                description: openWeather.weather[0].description,
+                humidity: openWeather.main.humidity,
+                windSpeed: openWeather.wind.speed
+            }
             await this.cacheProvider.set(city, weather, 3600);
             console.log(`Weather data for ${city} fetched from OpenWeather API and cached.`);
             return weather;
