@@ -245,26 +245,15 @@ Comportamento de erro:
 
 ## Melhorias Futuras
 
-Limitações observáveis no projeto:
-
-- Não há testes automatizados implementados.
-- O script npm test é apenas um placeholder.
+- testes automatizados implementados.
 - A configuração depende de variáveis de ambiente e de um servidor Redis em execução.
-- Não foram identificados arquivos de Docker, CI/CD ou workflow no repositório.
-- O projeto não define uma versão explícita do Node.js ou do npm no arquivo de configuração.
+- Docker, CI/CD ou workflow no repositório.
 
 ---
 
 ## Contribuição
 
-Contribuições podem ser feitas por meio de pull requests ou alterações no repositório. Como o projeto ainda não possui uma suíte de testes ou fluxo CI/CD definido, é recomendável validar manualmente o comportamento da API após alterações.
-
-Passos sugeridos:
-
-1. Criar uma branch para a alteração.
-2. Ajustar ou adicionar código conforme necessário.
-3. Verificar a execução local com os comandos de desenvolvimento ou build.
-4. Enviar a mudança para revisão.
+Contribuições podem ser feitas por meio de pull requests ou alterações no repositório.
 
 ---
 
